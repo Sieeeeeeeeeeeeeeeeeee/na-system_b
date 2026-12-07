@@ -15,11 +15,16 @@ services:
     ports:
       - "8040:80"
 
-
   fastapi:
     build:
       context: ..
       dockerfile: fastapi/Dockerfile
     ports:
       - "1213:8000"
-      
+
+  express:
+    build:
+      context: ..
+      dockerfile: express/Dockerfile
+    ports:
+      - "1215:3000"
