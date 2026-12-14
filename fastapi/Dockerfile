@@ -1,11 +1,9 @@
 FROM python:3.12-slim
 
-COPY fastapi/ /app/fastapi/
+RUN pip3 install fastapi[standard]
 
-WORKDIR /app
-
-RUN pip install --no-cache-dir fastapi[standard]
+COPY fastapi/ fastapi/
 
 EXPOSE 8000
 
-CMD ["fastapi", "run", "fastapi/main.py"]
+CMD [ "fastapi", "run", "fastapi/main.py" ]
