@@ -28,3 +28,14 @@ services:
       dockerfile: express/Dockerfile
     ports:
       - "1215:3000"
+
+  postgresql:
+    build:
+      context: ..
+      dockerfile: postgresql/Dockerfile
+    environment:
+      - POSTGRES_USER=$POSTGRES_USER
+      - POSTGRES_PASSWORD=$POSTGRES_PASSWORD
+      - POSTGRES_DB=database
+    ports:
+      - "5435:5432"
